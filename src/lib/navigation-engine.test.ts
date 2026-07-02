@@ -126,7 +126,7 @@ describe("navigation engine", () => {
     expect(result.urgency.level).toBe(4);
     expect(result.classification).toContain("Wellness and prevention planning");
     expect(result.nextAction).toContain("現時作息");
-    expect(result.careRoute).toContain("medical conditions");
+    expect(result.careRoute).toContain("慢性病");
     expect(result.possibleDepartments).toContain(
       "營養及運動目標 / Nutrition and activity goals",
     );
