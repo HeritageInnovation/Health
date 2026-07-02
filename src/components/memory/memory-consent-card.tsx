@@ -30,12 +30,12 @@ export function MemoryConsentCard({
         <div>
           <h3>保存今次建議 / Save this recommendation</h3>
           <p>
-            我可以記住你的語言偏好、公私營醫療偏好、保險狀況及今次建議，方便下次提供更貼近你的建議。是否保存？
+            我可以記住你的語言偏好、公私營醫療偏好、今次導航建議和保存同意設定，方便下次提供更貼近你的建議。是否保存？
           </p>
           <p>
             I can remember your language preference, public/private healthcare preference,
-            insurance status, and this recommendation so I can give more relevant suggestions
-            next time. Save this?
+            this recommendation, and your save-consent setting so I can give more relevant
+            suggestions next time. Save this?
           </p>
         </div>
       </div>
@@ -68,17 +68,18 @@ export function MemoryConsentCard({
           <div>
             <strong>會保存 / Saved with consent</strong>
             <span>
-              語言偏好、公私營醫療偏好、保險狀況、家庭/同行者背景、今次導航建議和交接意願。
-              Language, care preference, insurance context, household context, this
-              recommendation, and adviser handoff preference.
+              語言偏好、公私營醫療偏好、今次建議摘要、建議類型、緊急程度、可能科別或保障分類，以及保存同意紀錄。
+              Language preference, care preference, recommendation summary, recommendation
+              type, urgency, possible department or coverage category, and consent record.
             </span>
           </div>
           <div>
             <strong>不會自動保存 / Not saved automatically</strong>
             <span>
-              未確認診斷、詳細敏感病歷、精神健康危機細節、HKID、完整保單號碼、信用卡或付款資料。
-              Unconfirmed diagnoses, sensitive medical history, mental health crisis details,
-              HKID, full policy numbers, credit card, or payment details.
+              原始自由文字症狀描述、未確認診斷、詳細敏感病歷、精神健康危機細節、HKID、完整保單號碼、信用卡或付款資料。
+              Raw free-text symptom details, unconfirmed diagnoses, sensitive medical history,
+              mental health crisis details, HKID, full policy numbers, credit card, or payment
+              details.
             </span>
           </div>
         </div>
