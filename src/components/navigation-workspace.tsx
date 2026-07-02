@@ -332,6 +332,20 @@ const resultCardCopy: Record<
   },
 };
 
+const detailedEnglishEmergencyCopy =
+  "For chest pain, severe breathing trouble, stroke signs, unconsciousness, severe bleeding, severe allergic reactions, immediate self-harm risk, overdose, accidental ingestion, or other emergencies, call 999 or go to A&E.";
+
+const emergencyBarCopy: Record<InterfaceLanguage, { primary: string; secondary: string }> = {
+  zh: {
+    primary: EMERGENCY_ESCALATION_COPY,
+    secondary: detailedEnglishEmergencyCopy,
+  },
+  en: {
+    primary: "For emergencies, call 999 or go to A&E.",
+    secondary: `${EMERGENCY_ESCALATION_COPY} ${detailedEnglishEmergencyCopy}`,
+  },
+};
+
 const emergencyCallLabels: Record<InterfaceLanguage, string> = {
   zh: "緊急情況請致電 999 或前往急症室",
   en: "Call 999 or go to A&E for an emergency",
@@ -381,6 +395,7 @@ export function NavigationWorkspace() {
   const activeInputHeading = inputHeadingCopy[interfaceLanguage];
   const activeHeroCopy = heroCopy[interfaceLanguage];
   const activeReferenceCopy = referenceCopy[interfaceLanguage];
+  const activeEmergencyBarCopy = emergencyBarCopy[interfaceLanguage];
   const emergencyCallLabel = emergencyCallLabels[interfaceLanguage];
   const avatarState = getDoctorAvatarState({
     result,
@@ -845,13 +860,8 @@ export function NavigationWorkspace() {
         <a className={styles.emergencyBar} href="tel:999" aria-label={emergencyCallLabel}>
           <AlertTriangle size={26} aria-hidden="true" />
           <span>
-            {EMERGENCY_ESCALATION_COPY}
-            <small>
-              For chest pain, severe breathing trouble, stroke signs, unconsciousness,
-              severe bleeding, severe allergic reactions, immediate self-harm risk,
-              overdose, accidental ingestion, or other emergencies, call 999 or go to
-              A&amp;E.
-            </small>
+            {activeEmergencyBarCopy.primary}
+            <small>{activeEmergencyBarCopy.secondary}</small>
           </span>
           <ArrowRight size={21} aria-hidden="true" />
         </a>
