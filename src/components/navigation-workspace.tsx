@@ -791,8 +791,8 @@ export function NavigationWorkspace() {
               return (
                 <span key={chip.zh}>
                   <Icon size={18} aria-hidden="true" />
-                  <strong>{chip.zh}</strong>
-                  <small>{chip.en}</small>
+                  <strong>{interfaceLanguage === "zh" ? chip.zh : chip.en}</strong>
+                  <small>{interfaceLanguage === "zh" ? chip.en : chip.zh}</small>
                 </span>
               );
             })}
