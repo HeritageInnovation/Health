@@ -332,6 +332,17 @@ const resultCardCopy: Record<
   },
 };
 
+const resultRegionLabels: Record<InterfaceLanguage, { loading: string; result: string }> = {
+  zh: {
+    loading: "正在分析建議",
+    result: "導航建議結果",
+  },
+  en: {
+    loading: "Analyzing recommendation",
+    result: "Navigation recommendation result",
+  },
+};
+
 const emergencyCallLabels: Record<InterfaceLanguage, string> = {
   zh: "緊急情況請致電 999 或前往急症室",
   en: "Call 999 or go to A&E for an emergency",
@@ -980,10 +991,16 @@ function ResultCard({
   onDecline: () => void;
 }) {
   const copy = resultCardCopy[interfaceLanguage];
+  const regionLabels = resultRegionLabels[interfaceLanguage];
 
   if (isSubmitting) {
     return (
-      <section className={styles.resultCard} aria-live="polite">
+      <section
+        className={styles.resultCard}
+        aria-live="polite"
+        aria-busy="true"
+        aria-label={regionLabels.loading}
+      >
         <div className={styles.thinkingRow}>
           <Activity size={18} aria-hidden="true" />
           <span>{copy.loading}</span>
@@ -1002,6 +1019,8 @@ function ResultCard({
     <section
       className={`${styles.resultCard} ${isEmergency ? styles.resultEmergency : ""}`}
       aria-live={isEmergency ? "assertive" : "polite"}
+      aria-busy="false"
+      aria-label={regionLabels.result}
     >
       <div className={styles.resultHeader}>
         <div>
