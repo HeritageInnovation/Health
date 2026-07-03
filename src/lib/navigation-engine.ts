@@ -164,6 +164,17 @@ const activeEmergencyContextTerms = [
 const sameDayTerms = [
   "高燒",
   "high fever",
+  "嬰兒發燒",
+  "bb 發燒",
+  "bb發燒",
+  "baby fever",
+  "baby has a fever",
+  "infant fever",
+  "infant has a fever",
+  "冇精神",
+  "反應差",
+  "poor feeding",
+  "lethargic",
   "dehydration",
   "脫水",
   "persistent vomiting",
@@ -188,7 +199,7 @@ const sameDayTerms = [
 
 const departmentRules: Rule[] = [
   {
-    terms: ["小朋友", "兒童", "child", "kid", "paediatric", "pediatric"],
+    terms: ["小朋友", "兒童", "嬰兒", "bb", "child", "kid", "baby", "infant", "paediatric", "pediatric"],
     departments: ["兒科 / Paediatrics", "家庭醫學 / Family Medicine"],
     route: "小朋友症狀可先看普通科或兒科；如有危險徵兆，應立即求急症。",
   },
