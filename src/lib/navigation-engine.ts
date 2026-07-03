@@ -66,6 +66,10 @@ const emergencyTerms = [
   "嚴重過敏",
   "大量出血",
   "severe bleeding",
+  "大量陰道出血",
+  "懷孕大量出血",
+  "severe vaginal bleeding",
+  "heavy vaginal bleeding",
   "昏迷",
   "失去知覺",
   "unconscious",
@@ -184,6 +188,19 @@ const sameDayTerms = [
   "asthma",
   "劇痛",
   "severe pain",
+  "懷孕出血",
+  "孕婦出血",
+  "孕期出血",
+  "懷孕腹痛",
+  "孕婦腹痛",
+  "胎動減少",
+  "胎動少",
+  "pregnant and bleeding",
+  "pregnancy bleeding",
+  "pregnant with abdominal pain",
+  "pregnant with severe abdominal pain",
+  "reduced fetal movement",
+  "decreased fetal movement",
 ];
 
 const departmentRules: Rule[] = [
@@ -218,7 +235,7 @@ const departmentRules: Rule[] = [
     route: "多數可先看普通科；反覆、嚴重或持續情況可考慮耳鼻喉科。",
   },
   {
-    terms: ["懷孕", "月經", "婦科", "生育", "pregnan", "period", "fertility", "gyna"],
+    terms: ["懷孕", "月經", "婦科", "生育", "孕婦", "pregnan", "period", "fertility", "gyna"],
     departments: ["婦女健康診所 / Women's Health Clinic", "婦產科 / Obstetrics & Gynaecology"],
     route: "可先看普通科或婦女健康診所；懷孕、月經或生育問題可考慮婦產科。",
   },
@@ -343,7 +360,7 @@ const policyContextTerms = [
 ];
 
 const insuranceSafetyNudge =
-  "如果你同時正出現胸痛、嚴重呼吸困難、中風徵象、昏迷、嚴重出血、嚴重過敏反應或其他危急情況，請先立即求醫，再處理保障或索償問題。";
+  "如果你同時正出現胸痛、嚴重呼吸困難、中風徵象、昏迷、嚴重出血、懷孕大量出血、嚴重過敏反應或其他危急情況，請先立即求醫，再處理保障或索償問題。";
 
 const defaultMedicalDepartments = ["家庭醫學 / Family Medicine", "普通科醫生 / GP"];
 
