@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "香港 AI 醫療及保險導航",
   description:
-    "A Hong Kong-focused virtual AI doctor and insurance navigation assistant for safe care routing, coverage education, and human escalation.",
+    "A Hong Kong-focused healthcare and insurance navigation assistant for safe care routing, coverage education, and human escalation. It does not replace doctors, insurers, or licensed advisers.",
 };
 
 export default function RootLayout({
