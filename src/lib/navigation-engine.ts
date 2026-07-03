@@ -107,6 +107,20 @@ const emergencyTerms = [
   "took too many pills",
   "sudden severe headache",
   "突然劇烈頭痛",
+  "嚴重燒傷",
+  "嚴重燙傷",
+  "化學燒傷",
+  "化學灼傷",
+  "灼傷",
+  "觸電",
+  "電擊",
+  "電親",
+  "severe burn",
+  "serious burn",
+  "chemical burn",
+  "electrical burn",
+  "electric shock",
+  "electrocuted",
 ];
 
 const emergencyOverrideTerms = [
@@ -152,6 +166,8 @@ const activeEmergencyContextTerms = [
   "應該去邊",
   "去急症",
   "睇急症",
+  "觸電之後",
+  "電親之後",
   "call 999",
   "what should i do",
   "should i go",
@@ -159,6 +175,9 @@ const activeEmergencyContextTerms = [
   "currently",
   "at the moment",
   "just happened",
+  "had an electric shock",
+  "had electric shock",
+  "feel confused",
 ];
 
 const sameDayTerms = [
