@@ -184,6 +184,19 @@ const sameDayTerms = [
   "asthma",
   "劇痛",
   "severe pain",
+  "面部腫脹",
+  "面腫",
+  "塊面腫",
+  "臉腫",
+  "facial swelling",
+  "swollen face",
+  "face swelling",
+  "吞嚥困難",
+  "吞嚥痛",
+  "吞唔到",
+  "difficulty swallowing",
+  "trouble swallowing",
+  "can't swallow",
 ];
 
 const departmentRules: Rule[] = [
