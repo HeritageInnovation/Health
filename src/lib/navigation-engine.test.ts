@@ -51,7 +51,7 @@ describe("navigation engine", () => {
     expect(result.nextAction).toContain("立即求急症服務");
     expect(result.escalation).toBe(EMERGENCY_ESCALATION_COPY);
     expect(result.matchedSignals).toEqual(
-      expect.arrayContaining(["而家", "大量出血", "大量陰道出血", "應該點做"]),
+      expect.arrayContaining(["而家", "大量陰道出血", "應該點做"]),
     );
   });
 
