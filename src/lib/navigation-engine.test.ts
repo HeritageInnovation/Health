@@ -67,6 +67,27 @@ describe("navigation engine", () => {
     expect(result.disclaimer).toContain("不作診斷");
   });
 
+  it("routes dental pain with facial swelling to same-day dental guidance", () => {
+    const result = analyzeIntake("medical", "我牙痛同塊面腫，應該睇咩醫生？");
+
+    expect(result.urgency.level).toBe(2);
+    expect(result.classification).toContain("Same-day care");
+    expect(result.nextAction).toContain("今日內安排醫療評估");
+    expect(result.possibleDepartments.join(" ")).toContain("Dentistry");
+    expect(result.careRoute).toContain("牙痛");
+    expect(result.matchedSignals).toEqual(expect.arrayContaining(["牙", "塊面腫"]));
+  });
+
+  it("routes English dental swallowing difficulty to same-day care", () => {
+    const result = analyzeIntake("medical", "I have tooth pain and trouble swallowing.");
+
+    expect(result.urgency.level).toBe(2);
+    expect(result.classification).toContain("Same-day care");
+    expect(result.possibleDepartments.join(" ")).toContain("Dentistry");
+    expect(result.careRoute).toContain("吞嚥困難");
+    expect(result.matchedSignals).toEqual(expect.arrayContaining(["tooth", "trouble swallowing"]));
+  });
+
   it("routes child fever with rash to same-day paediatric guidance", () => {
     const result = analyzeIntake("medical", "小朋友發燒又出疹兩日，應該睇咩科？");
 
