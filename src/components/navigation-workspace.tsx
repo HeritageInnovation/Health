@@ -295,6 +295,8 @@ const resultCardCopy: Record<
   InterfaceLanguage,
   {
     loading: string;
+    loadingLabel: string;
+    resultLabel: string;
     nextStepBadge: string;
     nextStep: string;
     departmentDirection: string;
@@ -308,6 +310,8 @@ const resultCardCopy: Record<
 > = {
   zh: {
     loading: "正在分析… / Analyzing...",
+    loadingLabel: "正在分析建議",
+    resultLabel: "導航建議結果",
     nextStepBadge: "Next step",
     nextStep: "下一步 / Next step",
     departmentDirection: "科別方向 / Department direction",
@@ -320,6 +324,8 @@ const resultCardCopy: Record<
   },
   en: {
     loading: "Analyzing... / 正在分析…",
+    loadingLabel: "Analyzing recommendation",
+    resultLabel: "Navigation recommendation result",
     nextStepBadge: "Next step",
     nextStep: "Next step / 下一步",
     departmentDirection: "Department direction / 科別方向",
@@ -988,7 +994,12 @@ function ResultCard({
 
   if (isSubmitting) {
     return (
-      <section className={styles.resultCard} aria-live="polite">
+      <section
+        className={styles.resultCard}
+        aria-live="polite"
+        aria-busy="true"
+        aria-label={copy.loadingLabel}
+      >
         <div className={styles.thinkingRow}>
           <Activity size={18} aria-hidden="true" />
           <span>{copy.loading}</span>
@@ -1007,6 +1018,8 @@ function ResultCard({
     <section
       className={`${styles.resultCard} ${isEmergency ? styles.resultEmergency : ""}`}
       aria-live={isEmergency ? "assertive" : "polite"}
+      aria-busy="false"
+      aria-label={copy.resultLabel}
     >
       <div className={styles.resultHeader}>
         <div>
