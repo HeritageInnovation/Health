@@ -43,7 +43,7 @@
   line-height: 1.25;
 }
 
-.heading span {
+.heading div > span {
   display: block;
   margin-top: 6px;
   color: #4e6380;
