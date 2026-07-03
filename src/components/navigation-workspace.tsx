@@ -337,6 +337,17 @@ const emergencyCallLabels: Record<InterfaceLanguage, string> = {
   en: "Call 999 or go to A&E for an emergency",
 };
 
+const carePreferenceLabels: Record<InterfaceLanguage, Record<CarePreference, string>> = {
+  zh: {
+    public: "切換至私家醫療優先",
+    private: "切換至公營醫療優先",
+  },
+  en: {
+    public: "Switch to private-care preference",
+    private: "Switch to public-care preference",
+  },
+};
+
 function applyCarePreference(result: Recommendation, carePreference: CarePreference): Recommendation {
   if (result.urgency.level === 1) {
     return result;
@@ -382,6 +393,7 @@ export function NavigationWorkspace() {
   const activeHeroCopy = heroCopy[interfaceLanguage];
   const activeReferenceCopy = referenceCopy[interfaceLanguage];
   const emergencyCallLabel = emergencyCallLabels[interfaceLanguage];
+  const carePreferenceLabel = carePreferenceLabels[interfaceLanguage][carePreference];
   const avatarState = getDoctorAvatarState({
     result,
     isSubmitting,
@@ -694,7 +706,7 @@ export function NavigationWorkspace() {
             <button
               className={styles.controlPill}
               type="button"
-              aria-label="切換公立或私家醫療偏好"
+              aria-label={carePreferenceLabel}
               aria-pressed={carePreference === "private"}
               onClick={handleCarePreferenceToggle}
             >
