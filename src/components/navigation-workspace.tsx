@@ -348,6 +348,35 @@ const carePreferenceLabels: Record<InterfaceLanguage, Record<CarePreference, str
   },
 };
 
+const landmarkLabels: Record<
+  InterfaceLanguage,
+  {
+    preferences: string;
+    hero: string;
+    questionInput: string;
+    mainActions: string;
+    bottomNavigation: string;
+    accountSettings: string;
+  }
+> = {
+  zh: {
+    preferences: "偏好設定",
+    hero: "虛擬 AI 醫療顧問",
+    questionInput: "問題輸入",
+    mainActions: "主要功能",
+    bottomNavigation: "底部導覽",
+    accountSettings: "登入及記憶設定",
+  },
+  en: {
+    preferences: "Preferences",
+    hero: "Virtual AI doctor",
+    questionInput: "Question input",
+    mainActions: "Main actions",
+    bottomNavigation: "Bottom navigation",
+    accountSettings: "Login and memory settings",
+  },
+};
+
 function applyCarePreference(result: Recommendation, carePreference: CarePreference): Recommendation {
   if (result.urgency.level === 1) {
     return result;
@@ -394,6 +423,7 @@ export function NavigationWorkspace() {
   const activeReferenceCopy = referenceCopy[interfaceLanguage];
   const emergencyCallLabel = emergencyCallLabels[interfaceLanguage];
   const carePreferenceLabel = carePreferenceLabels[interfaceLanguage][carePreference];
+  const activeLandmarkLabels = landmarkLabels[interfaceLanguage];
   const avatarState = getDoctorAvatarState({
     result,
     isSubmitting,
@@ -702,7 +732,7 @@ export function NavigationWorkspace() {
             </span>
           </a>
 
-          <div className={styles.topControls} aria-label="Preferences">
+          <div className={styles.topControls} aria-label={activeLandmarkLabels.preferences}>
             <button
               className={styles.controlPill}
               type="button"
@@ -736,7 +766,7 @@ export function NavigationWorkspace() {
           </div>
         </header>
 
-        <section className={styles.hero} aria-label="Virtual AI doctor">
+        <section className={styles.hero} aria-label={activeLandmarkLabels.hero}>
           <div className={styles.heroCopy}>
             <h1>
               {activeHeroCopy.greeting}
@@ -755,7 +785,7 @@ export function NavigationWorkspace() {
           <DoctorAvatar state={avatarState} className={styles.heroAvatar} showSafetyLabel />
         </section>
 
-        <section className={styles.chatCard} aria-label="Question input">
+        <section className={styles.chatCard} aria-label={activeLandmarkLabels.questionInput}>
           <div className={styles.inputHeading}>
             <div>
               <h2>{activeInputHeading.title}</h2>
@@ -811,7 +841,7 @@ export function NavigationWorkspace() {
           </div>
         </section>
 
-        <section className={styles.actionGrid} aria-label="Main actions">
+        <section className={styles.actionGrid} aria-label={activeLandmarkLabels.mainActions}>
           {actionCards.map((card) => {
             const Icon = card.icon;
             const isActive = activeAction === card.id;
@@ -868,7 +898,7 @@ export function NavigationWorkspace() {
           <ArrowRight size={21} aria-hidden="true" />
         </a>
 
-        <nav className={styles.bottomNav} aria-label="Bottom navigation">
+        <nav className={styles.bottomNav} aria-label={activeLandmarkLabels.bottomNavigation}>
           {navItems.map((item, index) => {
             const Icon = item.icon;
             return (
@@ -881,7 +911,7 @@ export function NavigationWorkspace() {
         </nav>
       </section>
 
-      <section className={styles.accountSection} id="account" aria-label="Login and memory settings">
+      <section className={styles.accountSection} id="account" aria-label={activeLandmarkLabels.accountSettings}>
         <div className={styles.accountHeader}>
           <p>登入及記憶 / Login and Memory</p>
           <h2>匿名開始，之後再選擇保存</h2>
