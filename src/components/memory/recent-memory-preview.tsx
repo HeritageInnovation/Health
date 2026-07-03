@@ -37,7 +37,7 @@ const typeLabels: Record<
 };
 
 export function RecentMemoryPreview({
-  interfaceLanguage = "zh",
+  interfaceLanguage,
 }: {
   interfaceLanguage?: InterfaceLanguage;
 }) {
@@ -47,6 +47,10 @@ export function RecentMemoryPreview({
   const [status, setStatus] = useState<PreviewStatus>("idle");
   const [recommendations, setRecommendations] = useState<SavedRecommendation[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [documentLanguage, setDocumentLanguage] = useState<InterfaceLanguage>(
+    interfaceLanguage ?? "zh",
+  );
+  const activeLanguage = interfaceLanguage ?? documentLanguage;
 
   const loadPreview = useCallback(
     async (nextUser: User | null) => {
@@ -78,6 +82,28 @@ export function RecentMemoryPreview({
     },
     [supabase],
   );
+
+  useEffect(() => {
+    if (interfaceLanguage || typeof document === "undefined") {
+      return;
+    }
+
+    function syncDocumentLanguage() {
+      setDocumentLanguage(
+        document.documentElement.lang.startsWith("en") ? "en" : "zh",
+      );
+    }
+
+    syncDocumentLanguage();
+
+    const observer = new MutationObserver(syncDocumentLanguage);
+    observer.observe(document.documentElement, {
+      attributeFilter: ["lang"],
+      attributes: true,
+    });
+
+    return () => observer.disconnect();
+  }, [interfaceLanguage]);
 
   useEffect(() => {
     if (!supabase) {
@@ -115,7 +141,7 @@ export function RecentMemoryPreview({
     return null;
   }
 
-  const isChinese = interfaceLanguage === "zh";
+  const isChinese = activeLanguage === "zh";
 
   return (
     <section className={styles.previewSection} aria-live="polite">
@@ -162,11 +188,11 @@ export function RecentMemoryPreview({
           {recommendations.map((recommendation) => (
             <li key={recommendation.id}>
               <strong>
-                {typeLabels[recommendation.recommendation_type][interfaceLanguage]}
+                {typeLabels[recommendation.recommendation_type][activeLanguage]}
                 {recommendation.urgency ? ` · ${recommendation.urgency}` : ""}
               </strong>
-              <span>{getSummary(recommendation, interfaceLanguage)}</span>
-              <small>{formatSavedDate(recommendation.created_at, interfaceLanguage)}</small>
+              <span>{getSummary(recommendation, activeLanguage)}</span>
+              <small>{formatSavedDate(recommendation.created_at, activeLanguage)}</small>
             </li>
           ))}
         </ul>
