@@ -99,6 +99,45 @@ describe("navigation engine", () => {
     expect(result.matchedSignals).toEqual(expect.arrayContaining(["失眠", "壓力", "panic"]));
   });
 
+  it("uses non-clinical Level 4 guidance for Chinese wellness planning prompts", () => {
+    const result = analyzeIntake("medical", "想建立每週運動習慣和飲食計劃，應該點開始？");
+
+    expect(result.urgency.level).toBe(4);
+    expect(result.classification).toContain("Wellness and prevention planning");
+    expect(result.nextAction).toContain("近期目標");
+    expect(result.careRoute).toContain("預防及健康生活規劃");
+    expect(result.possibleDepartments).toContain(
+      "健康習慣規劃 / Healthy habit planning",
+    );
+    expect(result.possibleDepartments.join(" ")).not.toContain("Orthopaedics");
+    expect(result.questions.join(" ")).toContain("最想先改善");
+    expect(result.escalation).toContain("症狀");
+    expect(result.matchedSignals).toEqual(
+      expect.arrayContaining(["運動習慣", "飲食計劃"]),
+    );
+  });
+
+  it("uses non-clinical Level 4 guidance for English wellness planning prompts", () => {
+    const result = analyzeIntake(
+      "medical",
+      "I want to improve my sleep, exercise, and nutrition habits. Where should I start?",
+    );
+
+    expect(result.urgency.level).toBe(4);
+    expect(result.classification).toContain("Wellness and prevention planning");
+    expect(result.nextAction).toContain("現時作息");
+    expect(result.careRoute).toContain("慢性病");
+    expect(result.possibleDepartments).toContain(
+      "營養及運動目標 / Nutrition and activity goals",
+    );
+    expect(result.possibleDepartments.join(" ")).not.toContain("Psychiatry");
+    expect(result.questions.join(" ")).toContain("睡眠");
+    expect(result.escalation).toContain("藥物");
+    expect(result.matchedSignals).toEqual(
+      expect.arrayContaining(["improve my sleep", "nutrition habits"]),
+    );
+  });
+
   it("does not treat generic infant insurance planning as an emergency", () => {
     const result = analyzeIntake("insurance", "想幫嬰兒比較住院醫療同門診保障。");
 
