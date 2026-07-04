@@ -64,7 +64,7 @@ npm run build
 
 The prototype copy uses the product brief plus official Hong Kong reference points:
 
-- Hong Kong emergency assistance: 999.
-- Hospital Authority public healthcare context: A&E and general out-patient clinics.
-- VHIS as a Health Bureau policy initiative regulating individual indemnity hospital insurance plans.
-- GovHK notes qualifying VHIS premiums may be tax deductible subject to rules and limits.
+- Hong Kong emergency assistance: [999 emergency hotline](https://www.police.gov.hk/ppp_en/contact_us.html).
+- Hospital Authority public healthcare context: [Accident & Emergency services](https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=10051&Dimension=1&Lang=ENG), [A&E department list](https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=200246&lang=ENG), and [general out-patient clinics](https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=10052&Dimension=1&Lang=ENG).
+- VHIS as a Health Bureau policy initiative regulating individual indemnity hospital insurance plans: [About VHIS](https://www.vhis.gov.hk/en/about_us/index.html).
+- GovHK notes qualifying VHIS premiums may be tax deductible subject to rules and limits: [Tax deduction for qualifying VHIS premiums](https://www.gov.hk/en/residents/taxes/salaries/allowances/deductions/vhis.htm).
