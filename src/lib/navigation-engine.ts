@@ -346,6 +346,11 @@ const insuranceSafetyNudge =
   "如果你同時正出現胸痛、嚴重呼吸困難、中風徵象、昏迷、嚴重出血、嚴重過敏反應或其他危急情況，請先立即求醫，再處理保障或索償問題。";
 
 const defaultMedicalDepartments = ["家庭醫學 / Family Medicine", "普通科醫生 / GP"];
+const wellnessPlanningDepartments = [
+  "健康習慣規劃 / Healthy habit planning",
+  "營養及運動目標 / Nutrition and activity goals",
+  "普通科醫生 / GP if symptoms or medical conditions are involved",
+];
 
 export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
   const text = normalize(input);
@@ -419,6 +424,7 @@ export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
     return buildPolicyRecommendation(text, emergencyMatches);
   }
 
+  const isWellnessPlanning = sameDayMatches.length === 0 && !departmentMatch;
   const urgency =
     sameDayMatches.length > 0
       ? {
@@ -433,7 +439,7 @@ export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
           tone: departmentMatch ? ("steady" as const) : ("planning" as const),
           summary: departmentMatch
             ? "暫未見明顯緊急危險徵兆，可先安排普通科或家庭醫生評估。"
-            : "這較像計劃性查詢。可以整理資料，再安排非緊急諮詢或專業意見。",
+            : "這較像健康習慣或預防規劃查詢。可以先定義目標、現時習慣和限制，再逐步建立可持續計劃。",
         };
 
   return {
@@ -441,33 +447,60 @@ export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
     classification:
       sameDayMatches.length > 0
         ? "非緊急但需即日處理 / Same-day care"
-        : "非緊急症狀導航 / Non-urgent symptom navigation",
+        : isWellnessPlanning
+          ? "預防及健康規劃 / Prevention and wellness planning"
+          : "非緊急症狀導航 / Non-urgent symptom navigation",
     urgency,
     nextAction:
       sameDayMatches.length > 0
         ? "今日內安排醫療評估；如果症狀加重或出現胸痛、氣促、昏迷、中風徵兆等，立即改為急症處理。"
-        : "先預約普通科或家庭醫生；如已有指定專科或長期病紀錄，可帶同相關資料求診。",
-    careRoute:
-      departmentMatch?.route ?? "可先由普通科或家庭醫生評估，再按需要轉介合適專科。",
-    possibleDepartments: departmentMatch?.departments ?? defaultMedicalDepartments,
+        : isWellnessPlanning
+          ? "先揀一個近期健康目標，寫低你現時作息、飲食、活動量、壓力或睡眠情況，再選一個本週可以開始的小行動。"
+          : "先預約普通科或家庭醫生；如已有指定專科或長期病紀錄，可帶同相關資料求診。",
+    careRoute: isWellnessPlanning
+      ? "這適合做預防、生活習慣或健康目標規劃；如有症狀、長期病、受傷、懷孕、藥物問題或情況快速惡化，應先諮詢醫生或求醫。"
+      : departmentMatch?.route ?? "可先由普通科或家庭醫生評估，再按需要轉介合適專科。",
+    possibleDepartments: isWellnessPlanning
+      ? wellnessPlanningDepartments
+      : departmentMatch?.departments ?? defaultMedicalDepartments,
     insuranceCategories: inferInsuranceForCareRoute(departmentMatch),
-    questions: [
-      "年齡範圍是甚麼？",
-      "症狀持續了多久，是否突然惡化？",
-      "有沒有發燒、呼吸困難、劇痛、失去知覺或其他危險徵兆？",
-      "你偏好公營、私營，還是先按可及性決定？",
-    ],
-    decisionChecklist: [
-      "記錄症狀開始時間、變化和嚴重程度。",
-      "列出已服用藥物、過敏史和既有病歷。",
-      "帶同過往檢查報告、相片或體溫紀錄。",
-      "如果出現新的危險徵兆，立即改為急症處理。",
-    ],
-    memoryCandidates: [
-      "語言偏好：繁體中文 / English",
-      "公營、私營或混合醫療偏好",
-      "常用地區：港島、九龍或新界",
-    ],
+    questions: isWellnessPlanning
+      ? [
+          "你最想先改善哪一方面：睡眠、飲食、活動量、壓力，還是固定作息？",
+          "你現時一星期大約有多少活動、睡眠和外食次數？",
+          "有沒有時間、預算、工作、照顧家人、傷患或長期病限制？",
+          "你想用溫和、標準，還是較有挑戰性的節奏開始？",
+        ]
+      : [
+          "年齡範圍是甚麼？",
+          "症狀持續了多久，是否突然惡化？",
+          "有沒有發燒、呼吸困難、劇痛、失去知覺或其他危險徵兆？",
+          "你偏好公營、私營，還是先按可及性決定？",
+        ],
+    decisionChecklist: isWellnessPlanning
+      ? [
+          "選一個最重要的近期目標，避免同時改太多習慣。",
+          "記錄現時基線：睡眠、活動、飲食、壓力和可用時間。",
+          "設定一個七日內可完成的小行動，例如每日步行、固定早餐或睡前放鬆。",
+          "如出現症狀、受傷、懷孕、藥物問題或情況快速惡化，先諮詢醫生。",
+        ]
+      : [
+          "記錄症狀開始時間、變化和嚴重程度。",
+          "列出已服用藥物、過敏史和既有病歷。",
+          "帶同過往檢查報告、相片或體溫紀錄。",
+          "如果出現新的危險徵兆，立即改為急症處理。",
+        ],
+    memoryCandidates: isWellnessPlanning
+      ? [
+          "健康目標：睡眠、飲食、活動量、壓力或作息",
+          "偏好的開始節奏：溫和、標準或較有挑戰性",
+          "常見限制：時間、預算、照顧責任或運動經驗",
+        ]
+      : [
+          "語言偏好：繁體中文 / English",
+          "公營、私營或混合醫療偏好",
+          "常用地區：港島、九龍或新界",
+        ],
     escalation:
       "如出現危險徵兆、症狀快速惡化、嬰幼兒嚴重異常或精神健康危機，請立即求急症服務。",
     disclaimer: medicalDisclaimer(),
@@ -477,7 +510,9 @@ export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
         : "No emergency red flag detected from the provided text.",
       departmentMatch
         ? `Mapped to ${departmentMatch.departments[0]}.`
-        : "Defaulted to GP/family doctor first route.",
+        : isWellnessPlanning
+          ? "Defaulted to prevention and wellness planning route."
+          : "Defaulted to GP/family doctor first route.",
       "Applied safe wording: possible department, not diagnosis.",
     ],
     matchedSignals: [
