@@ -554,6 +554,7 @@ function normalizeRecommendationForSave(
 
   const isEmergency = recommendation.urgency.tone === "danger";
   const isInsurance = recommendation.mode === "insurance" || recommendation.mode === "policy";
+  const summary = buildSavedRecommendationSummary(recommendation);
 
   return {
     recommendation_type: isEmergency
@@ -561,8 +562,8 @@ function normalizeRecommendationForSave(
       : isInsurance
         ? "insurance"
         : "department",
-    summary_zh: `${recommendation.classification}：${recommendation.nextAction}`,
-    summary_en: recommendation.disclaimer,
+    summary_zh: summary.summary_zh,
+    summary_en: summary.summary_en,
     urgency: recommendation.urgency.label,
     department: recommendation.possibleDepartments[0] ?? null,
     insurance_categories: recommendation.insuranceCategories,
@@ -574,10 +575,35 @@ function normalizeRecommendationForSave(
   };
 }
 
+function buildSavedRecommendationSummary(
+  recommendation: Recommendation): Pick<
+  SavedRecommendationInput,
+  "summary_zh" | "summary_en"
+> {
+  const firstDepartment = recommendation.possibleDepartments[0];
+  const firstInsuranceCategory = recommendation.insuranceCategories[0];
+  const summaryParts = [
+    recommendation.classification,
+    recommendation.urgency.label,
+    recommendation.nextAction,
+    firstDepartment,
+    firstInsuranceCategory,
+  ].filter(isPresentText);
+
+  return {
+    summary_zh: `${recommendation.classification}：${recommendation.nextAction}`,
+    summary_en: summaryParts.join(" | "),
+  };
+}
+
 function isNavigationRecommendation(
   recommendation: Recommendation | SavedRecommendationInput,
 ): recommendation is Recommendation {
   return "urgency" in recommendation && "nextAction" in recommendation;
+}
+
+function isPresentText(value: string | null | undefined): value is string {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
 function inspectPreferenceValue(value: Json): { safe: boolean; reason?: string } {
