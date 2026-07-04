@@ -337,6 +337,22 @@ const emergencyCallLabels: Record<InterfaceLanguage, string> = {
   en: "Call 999 or go to A&E for an emergency",
 };
 
+const intakeControlLabels: Record<
+  InterfaceLanguage,
+  { startVoice: string; stopVoice: string; submit: string }
+> = {
+  zh: {
+    startVoice: "開始語音輸入",
+    stopVoice: "停止語音輸入",
+    submit: "提交問題",
+  },
+  en: {
+    startVoice: "Start voice input",
+    stopVoice: "Stop voice input",
+    submit: "Submit question",
+  },
+};
+
 const carePreferenceLabels: Record<InterfaceLanguage, Record<CarePreference, string>> = {
   zh: {
     public: "切換至私家醫療優先",
@@ -359,7 +375,7 @@ function applyCarePreference(result: Recommendation, carePreference: CarePrefere
     ...result,
     nextAction: result.nextAction.includes(preferenceCopy.nextAction)
       ? result.nextAction
-      : `${result.nextAction} ${preferenceCopy.nextAction}`,
+      : `${result.nextAction}` + ` ${preferenceCopy.nextAction}`,
     decisionChecklist: uniqueList([...result.decisionChecklist, preferenceCopy.checklist]),
     audit: uniqueList([...result.audit, preferenceCopy.audit]),
   };
@@ -393,6 +409,7 @@ export function NavigationWorkspace() {
   const activeHeroCopy = heroCopy[interfaceLanguage];
   const activeReferenceCopy = referenceCopy[interfaceLanguage];
   const emergencyCallLabel = emergencyCallLabels[interfaceLanguage];
+  const intakeControlLabel = intakeControlLabels[interfaceLanguage];
   const carePreferenceLabel = carePreferenceLabels[interfaceLanguage][carePreference];
   const avatarState = getDoctorAvatarState({
     result,
@@ -781,7 +798,9 @@ export function NavigationWorkspace() {
               className={isRecording ? styles.micActive : styles.micButton}
               type="button"
               aria-pressed={isRecording}
-              aria-label={isRecording ? "停止語音輸入" : "開始語音輸入"}
+              aria-label={
+                isRecording ? intakeControlLabel.stopVoice : intakeControlLabel.startVoice
+              }
               onClick={() => setIsRecording((current) => !current)}
             >
               <Mic size={22} aria-hidden="true" />
@@ -789,7 +808,7 @@ export function NavigationWorkspace() {
             <button
               className={styles.sendButton}
               type="button"
-              aria-label="提交問題"
+              aria-label={intakeControlLabel.submit}
               disabled={isSubmitting}
               onClick={handleSubmit}
             >
