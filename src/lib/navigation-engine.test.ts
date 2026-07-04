@@ -173,6 +173,28 @@ describe("navigation engine", () => {
     expect(result.matchedSignals).toEqual(expect.arrayContaining(["失眠", "壓力", "panic"]));
   });
 
+  it("gives Level 4 wellness planning a non-clinical next step", () => {
+    const result = analyzeIntake("medical", "想建立每週運動習慣和飲食計劃，應該點開始？");
+    const output = [
+      result.classification,
+      result.nextAction,
+      result.careRoute,
+      ...result.possibleDepartments,
+      ...result.questions,
+      ...result.decisionChecklist,
+      ...result.audit,
+    ].join(" ");
+
+    expect(result.urgency.level).toBe(4);
+    expect(result.urgency.tone).toBe("planning");
+    expect(result.classification).toContain("Prevention and wellness planning");
+    expect(result.nextAction).toContain("近期健康目標");
+    expect(result.possibleDepartments).toContain("健康習慣規劃 / Healthy habit planning");
+    expect(output).toContain("症狀");
+    expect(output).toContain("醫生");
+    expect(output).not.toContain("先預約普通科或家庭醫生");
+  });
+
   it("does not treat generic infant insurance planning as an emergency", () => {
     const result = analyzeIntake("insurance", "想幫嬰兒比較住院醫療同門診保障。");
 
