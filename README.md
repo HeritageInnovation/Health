@@ -43,6 +43,21 @@ copy in `src/components/memory/memory-consent-card.tsx`.
 The rule engine lives in `src/lib/navigation-engine.ts` and is covered by
 `src/lib/navigation-engine.test.ts`.
 
+## Safe Demo Prompts
+
+Use these non-emergency examples when demoing or QA-testing the intake flow. They
+exercise the main product modes without encouraging crisis roleplay as a first
+interaction.
+
+- Symptom check: `頭痛兩日、有少少發燒，應該點做？`
+- Find department: `小朋友發燒出疹兩日，應該睇咩科？`
+- Insurance guidance: `自僱、沒有僱主醫療，想了解保障類型。`
+- Policy and claims: `想理解住院保單的不保事項、等候期和索償流程。`
+- Wellness planning: `想建立每週運動習慣和飲食計劃，應該點開始？`
+
+For emergency-path testing, prefer focused automated tests against the navigation
+engine instead of placing crisis examples in first-run demo scripts.
+
 ## Local Development
 
 ```bash
