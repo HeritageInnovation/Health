@@ -12,9 +12,9 @@ const DEFAULT_AUTH_CALLBACK_MISSING_CODE_ERROR =
 export const anonymousModeCopy = {
   requiresEmail: false,
   zh:
-    "你可以匿名使用本服務。匿名模式適合初步查詢；如你之後登出匿名帳戶，已保存的匿名雲端紀錄會一併清除。若你清除瀏覽器資料或更換裝置而未先升級帳戶，亦可能無法再次取回紀錄。建立帳戶可保存偏好、家庭成員資料及保險分析。",
+    "你可以匿名使用本服務。匿名模式適合初步查詢；如你之後登出匿名帳戶，已保存的匿名雲端紀錄會一併清除。若你清除瀏覽器資料或更換裝置而未先升級帳戶，亦可能無法再次取回紀錄。建立帳戶後，只會在你同意時保存語言偏好、公私營醫療偏好和已保存建議摘要；詳細自由文字症狀不會自動保存。",
   en:
-    "You can use this service anonymously. Anonymous mode is suitable for initial guidance; if you later sign out of an anonymous account, its saved cloud memory is cleared as well. If you clear browser data or change device before upgrading, you may not be able to recover your history. Creating an account lets you save preferences, household profiles, and insurance assessments.",
+    "You can use this service anonymously. Anonymous mode is suitable for initial guidance; if you later sign out of an anonymous account, its saved cloud memory is cleared as well. If you clear browser data or change device before upgrading, you may not be able to recover your history. Creating an account lets you save language preference, public/private care preference, and saved recommendation summaries with consent; raw free-text symptom details are not saved automatically.",
 };
 
 export function getAnonymousStartState(email: string) {
