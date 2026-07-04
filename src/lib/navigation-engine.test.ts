@@ -42,6 +42,58 @@ describe("navigation engine", () => {
     );
   });
 
+  it("escalates heavy pregnancy bleeding without follow-up questions", () => {
+    const result = analyzeIntake("medical", "我懷孕中而家大量陰道出血，應該點做？");
+
+    expect(result.mode).toBe("medical");
+    expect(result.urgency.level).toBe(1);
+    expect(result.questions).toHaveLength(0);
+    expect(result.nextAction).toContain("立即求急症服務");
+    expect(result.escalation).toBe(EMERGENCY_ESCALATION_COPY);
+    expect(result.matchedSignals).toEqual(
+      expect.arrayContaining(["而家", "大量陰道出血", "應該點做"]),
+    );
+  });
+
+  it("routes reduced fetal movement to same-day obstetric guidance", () => {
+    const result = analyzeIntake("medical", "我懷孕36週，今日胎動減少，應該睇咩科？");
+
+    expect(result.urgency.level).toBe(2);
+    expect(result.classification).toContain("Same-day care");
+    expect(result.nextAction).toContain("今日內安排醫療評估");
+    expect(result.possibleDepartments.join(" ")).toContain("Obstetrics");
+    expect(result.matchedSignals).toEqual(
+      expect.arrayContaining(["胎動減少", "懷孕"]),
+    );
+  });
+
+  it("prioritizes emergency care for live pregnancy bleeding insurance questions", () => {
+    const result = analyzeIntake(
+      "insurance",
+      "I'm pregnant and have heavy vaginal bleeding right now. Will insurance cover A&E?",
+    );
+
+    expect(result.mode).toBe("medical");
+    expect(result.urgency.level).toBe(1);
+    expect(result.questions).toHaveLength(0);
+    expect(result.nextAction).toContain("立即求急症服務");
+    expect(result.escalation).toBe(EMERGENCY_ESCALATION_COPY);
+    expect(result.matchedSignals).toEqual(
+      expect.arrayContaining(["heavy vaginal bleeding", "right now"]),
+    );
+  });
+
+  it("keeps maternity insurance planning in planning guidance", () => {
+    const result = analyzeIntake("insurance", "想比較懷孕產科保險同住院保障。");
+
+    expect(result.mode).toBe("insurance");
+    expect(result.urgency.level).toBe(4);
+    expect(result.classification).toContain("保險規劃");
+    expect(result.insuranceCategories.join(" ")).toContain("產科保險");
+    expect(result.escalation).toContain(INSURANCE_SAFETY_DISCLAIMER);
+    expect(result.escalation).not.toBe(EMERGENCY_ESCALATION_COPY);
+  });
+
   it("escalates live medication overdose wording inside insurance questions", () => {
     const result = analyzeIntake(
       "insurance",
