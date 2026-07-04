@@ -12,10 +12,44 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const appTitle = "智健導航 | Hong Kong AI Healthcare & Insurance Guide";
+const appDescription =
+  "A Hong Kong-focused healthcare and insurance navigation assistant for safe care routing, coverage education, and human escalation. It does not replace doctors, insurers, or licensed advisers.";
+
 export const metadata: Metadata = {
-  title: "香港 AI 醫療及保險導航",
-  description:
-    "A Hong Kong-focused healthcare and insurance navigation assistant for safe care routing, coverage education, and human escalation. It does not replace doctors, insurers, or licensed advisers.",
+  title: {
+    default: appTitle,
+    template: `%s | ${appTitle}`,
+  },
+  description: appDescription,
+  applicationName: "智健導航",
+  category: "healthcare education",
+  keywords: [
+    "Hong Kong healthcare",
+    "AI healthcare guide",
+    "insurance navigation",
+    "care routing",
+    "VHIS education",
+    "香港醫療導航",
+    "保險教育",
+  ],
+  openGraph: {
+    title: appTitle,
+    description: appDescription,
+    locale: "zh_HK",
+    alternateLocale: ["en_HK"],
+    siteName: "智健導航",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: appTitle,
+    description: appDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
