@@ -554,6 +554,7 @@ function normalizeRecommendationForSave(
 
   const isEmergency = recommendation.urgency.tone === "danger";
   const isInsurance = recommendation.mode === "insurance" || recommendation.mode === "policy";
+  const summaries = buildSavedRecommendationSummaries(recommendation);
 
   return {
     recommendation_type: isEmergency
@@ -561,8 +562,8 @@ function normalizeRecommendationForSave(
       : isInsurance
         ? "insurance"
         : "department",
-    summary_zh: `${recommendation.classification}：${recommendation.nextAction}`,
-    summary_en: recommendation.disclaimer,
+    summary_zh: summaries.summaryZh,
+    summary_en: summaries.summaryEn,
     urgency: recommendation.urgency.label,
     department: recommendation.possibleDepartments[0] ?? null,
     insurance_categories: recommendation.insuranceCategories,
@@ -571,6 +572,22 @@ function normalizeRecommendationForSave(
       isInsurance ||
       recommendation.escalation.includes("真人") ||
       recommendation.escalation.includes("持牌"),
+  };
+}
+
+function buildSavedRecommendationSummaries(recommendation: Recommendation) {
+  const firstContext =
+    recommendation.possibleDepartments[0] ?? recommendation.insuranceCategories[0];
+  const summaryEnParts = [
+    `Classification: ${recommendation.classification}`,
+    `Urgency: ${recommendation.urgency.label}`,
+    `Next step: ${recommendation.nextAction}`,
+    firstContext ? `Relevant area: ${firstContext}` : null,
+  ];
+
+  return {
+    summaryZh: `${recommendation.classification}：${recommendation.nextAction}`,
+    summaryEn: summaryEnParts.filter((part): part is string => Boolean(part)).join(" | "),
   };
 }
 
