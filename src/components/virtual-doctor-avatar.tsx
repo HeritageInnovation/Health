@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import styles from "./navigation-workspace.module.css";
 
 export type DoctorAvatarState =
@@ -10,6 +11,8 @@ export type DoctorAvatarState =
   | "speaking"
   | "emergency"
   | "reassuring";
+
+type InterfaceLanguage = "zh" | "en";
 
 type AvatarResultLike = {
   urgency?:
@@ -58,6 +61,8 @@ export function DoctorAvatar({
   showSafetyLabel?: boolean;
 }) {
   const stateCopy = getStateCopy(state);
+  const interfaceLanguage = useDocumentInterfaceLanguage();
+  const accessibleCopy = getAccessibleAvatarCopy(interfaceLanguage, stateCopy);
 
   return (
     <div
@@ -65,13 +70,13 @@ export function DoctorAvatar({
         className ?? ""
       }`}
       data-avatar-state={state}
-      aria-label={`Virtual AI doctor avatar: ${state}`}
+      aria-label={accessibleCopy.label}
     >
       <div className={styles.avatarGlow} aria-hidden="true" />
       <Image
         className={styles.avatarPhoto}
         src="/virtual-doctor-avatar.png"
-        alt="Friendly virtual AI healthcare guide, not a real doctor"
+        alt={accessibleCopy.alt}
         width={642}
         height={914}
         priority
@@ -91,6 +96,47 @@ export function DoctorAvatar({
       ) : null}
     </div>
   );
+}
+
+function useDocumentInterfaceLanguage(): InterfaceLanguage {
+  const [interfaceLanguage, setInterfaceLanguage] = useState<InterfaceLanguage>("zh");
+
+  useEffect(() => {
+    function syncLanguage() {
+      setInterfaceLanguage(
+        document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "zh",
+      );
+    }
+
+    syncLanguage();
+
+    const observer = new MutationObserver(syncLanguage);
+    observer.observe(document.documentElement, {
+      attributeFilter: ["lang"],
+      attributes: true,
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return interfaceLanguage;
+}
+
+function getAccessibleAvatarCopy(
+  interfaceLanguage: InterfaceLanguage,
+  stateCopy: { zh: string; en: string },
+) {
+  if (interfaceLanguage === "en") {
+    return {
+      label: `Virtual AI healthcare guide avatar: ${stateCopy.en}`,
+      alt: "Friendly virtual AI healthcare guide, not a real doctor",
+    };
+  }
+
+  return {
+    label: `虛擬 AI 醫療顧問頭像：${stateCopy.zh}`,
+    alt: "友善的虛擬 AI 醫療顧問，不是真人醫生",
+  };
 }
 
 function isEmergencyResult(result: AvatarResultLike | undefined) {
