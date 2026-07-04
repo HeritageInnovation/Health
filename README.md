@@ -16,6 +16,22 @@ not a doctor, insurer, broker, or licensed insurance intermediary.
 - Anonymous-first entry points with account-upgrade and memory-consent copy.
 - Audit trail preview for classification, safety decision, disclaimer, and handoff logic.
 
+## Privacy-First Memory
+
+Memory is optional and consent-based. Users can start anonymously, turn save
+history on or off, save a recommendation explicitly, and clear a saved session.
+
+The current memory helpers are intentionally conservative:
+
+- Conversation sessions use safe generic titles rather than raw user prompts.
+- User free-text messages are replaced with safety-level placeholders before storage.
+- Saved recommendations store structured summaries, urgency, type, and relevant care or coverage categories.
+- Preferences are screened to avoid unsafe keys or values such as diagnoses, crisis details, HKID, policy numbers, and payment data.
+- Memory summaries redact inferred sensitive medical detail before display.
+
+The implementation lives in `src/lib/user-memory.ts`, with user-facing consent
+copy in `src/components/memory/memory-consent-card.tsx`.
+
 ## Safety Rules
 
 - Level 1 emergency signals stop intake and escalate to 999 or Accident & Emergency.
