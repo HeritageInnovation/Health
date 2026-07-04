@@ -231,13 +231,14 @@ export function AuthPanel({
 
       <div className={styles.authCopy}>
         <p>
-          只會在你同意後保存語言、公私營偏好、保險狀況、家庭背景和已保存建議。不會自動保存未確認診斷、詳細病歷、HKID、完整保單號碼或付款資料。
+          只會在你同意後保存語言偏好、公私營醫療偏好、建議摘要、建議類型、緊急程度及可能科別或保障分類。不會自動保存原始自由文字症狀、未確認診斷、詳細病歷、HKID、完整保單號碼或付款資料。
         </p>
         <p>
-          Memory is saved only with consent: language, care preference, insurance context,
-          household context, and saved recommendations. Unconfirmed diagnoses,
-          detailed medical history, HKID, full policy numbers, and payment details are not
-          saved automatically.
+          Memory is saved only with consent: language preference, public/private care
+          preference, recommendation summary/type, urgency, and possible department or
+          coverage category. Raw free-text symptoms, unconfirmed diagnoses, detailed
+          medical history, HKID, full policy numbers, and payment details are not saved
+          automatically.
         </p>
       </div>
 
