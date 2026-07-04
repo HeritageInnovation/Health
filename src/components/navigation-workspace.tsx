@@ -121,6 +121,44 @@ const examples: Record<ActionId, Record<InterfaceLanguage, string>> = {
   },
 };
 
+const inputLabels: Record<ActionId, Record<InterfaceLanguage, string>> = {
+  symptom: {
+    zh: "描述症狀以進行症狀評估",
+    en: "Describe symptoms for a symptom check",
+  },
+  department: {
+    zh: "描述情況以尋找合適科別",
+    en: "Describe the situation to find a department",
+  },
+  insurance: {
+    zh: "描述保障需要以取得保險建議",
+    en: "Describe coverage needs for insurance guidance",
+  },
+  policy: {
+    zh: "描述保單、索償或條款問題",
+    en: "Describe a policy, claims, or terms question",
+  },
+};
+
+const actionSelectLabels: Record<ActionId, Record<InterfaceLanguage, string>> = {
+  symptom: {
+    zh: "選擇症狀評估",
+    en: "Select Symptom Check",
+  },
+  department: {
+    zh: "選擇搵科別",
+    en: "Select Find Department",
+  },
+  insurance: {
+    zh: "選擇保險建議",
+    en: "Select Insurance Guidance",
+  },
+  policy: {
+    zh: "選擇保單解讀",
+    en: "Select Policy and Claims",
+  },
+};
+
 const navItems = [
   { label: "首頁", icon: HeartPulse, href: "#home" },
   { label: "對話記錄", icon: MessageSquareText, href: "#memory" },
@@ -419,6 +457,7 @@ export function NavigationWorkspace() {
 
   const activeCard = actionCards.find((card) => card.id === activeAction) ?? actionCards[0];
   const activeInputHeading = inputHeadingCopy[interfaceLanguage];
+  const activeInputLabel = inputLabels[activeAction][interfaceLanguage];
   const activeHeroCopy = heroCopy[interfaceLanguage];
   const activeReferenceCopy = referenceCopy[interfaceLanguage];
   const activeLandmarkLabels = landmarkLabels[interfaceLanguage];
@@ -799,6 +838,7 @@ export function NavigationWorkspace() {
               className={styles.textarea}
               value={input}
               rows={2}
+              aria-label={activeInputLabel}
               placeholder={examples[activeAction][interfaceLanguage]}
               onChange={(event) => handleInputChange(event.target.value)}
               onKeyDown={(event) => {
@@ -853,6 +893,7 @@ export function NavigationWorkspace() {
                 }`}
                 key={card.id}
                 type="button"
+                aria-label={actionSelectLabels[card.id][interfaceLanguage]}
                 aria-pressed={isActive}
                 onClick={() => handleActionSelect(card.id)}
               >
