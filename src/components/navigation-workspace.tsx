@@ -443,6 +443,57 @@ const landmarkLabels: Record<
   },
 };
 
+const accountCopy: Record<
+  InterfaceLanguage,
+  {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    authStateKicker: string;
+    anonymousOn: string;
+    loggedInReady: string;
+    notLoggedIn: string;
+    memoryOn: string;
+    memoryOff: string;
+    upgradeButton: string;
+    readyNote: string;
+    checkingNote: string;
+  }
+> = {
+  zh: {
+    kicker: "登入及記憶 / Login and Memory",
+    title: "匿名開始，之後再選擇保存",
+    subtitle:
+      "Start anonymously, upgrade later, and save health navigation history only with consent.",
+    authStateKicker: "登入狀態 / Auth state",
+    anonymousOn: "匿名模式已開啟 / Anonymous mode is on",
+    loggedInReady: "已登入並可保存 / Logged in and ready to save",
+    notLoggedIn: "未登入也可先使用 / You can use it before login",
+    memoryOn: "記憶狀態：同意後可保存 / Memory: save after consent",
+    memoryOff: "記憶狀態：不會保存 / Memory: off",
+    upgradeButton: "保存紀錄並建立帳戶 / Save history and create account",
+    readyNote:
+      "每次保存前都會詢問，不會自動保存敏感病歷。You will be asked before saving sensitive context.",
+    checkingNote: "正在確認登入狀態... Checking auth state...",
+  },
+  en: {
+    kicker: "Login and Memory / 登入及記憶",
+    title: "Start anonymously, choose saving later",
+    subtitle:
+      "匿名開始，之後再選擇是否只在同意後保存健康導航紀錄。",
+    authStateKicker: "Auth state / 登入狀態",
+    anonymousOn: "Anonymous mode is on / 匿名模式已開啟",
+    loggedInReady: "Logged in and ready to save / 已登入並可保存",
+    notLoggedIn: "You can use it before login / 未登入也可先使用",
+    memoryOn: "Memory: save after consent / 記憶狀態：同意後可保存",
+    memoryOff: "Memory: off / 記憶狀態：不會保存",
+    upgradeButton: "Save history and create account / 保存紀錄並建立帳戶",
+    readyNote:
+      "You will be asked before saving sensitive context. 每次保存前都會詢問，不會自動保存敏感病歷。",
+    checkingNote: "Checking auth state... / 正在確認登入狀態...",
+  },
+};
+
 function applyCarePreference(result: Recommendation, carePreference: CarePreference): Recommendation {
   if (result.urgency.level === 1) {
     return result;
@@ -489,6 +540,7 @@ export function NavigationWorkspace() {
   const activeHeroCopy = heroCopy[interfaceLanguage];
   const activeReferenceCopy = referenceCopy[interfaceLanguage];
   const activeLandmarkLabels = landmarkLabels[interfaceLanguage];
+  const activeAccountCopy = accountCopy[interfaceLanguage];
   const emergencyCallLabel = emergencyCallLabels[interfaceLanguage];
   const intakeControlLabel = intakeControlLabels[interfaceLanguage];
   const carePreferenceLabel = carePreferenceLabels[interfaceLanguage][carePreference];
@@ -1002,11 +1054,9 @@ export function NavigationWorkspace() {
 
       <section className={styles.accountSection} id="account" aria-label={activeLandmarkLabels.accountSettings}>
         <div className={styles.accountHeader}>
-          <p>登入及記憶 / Login and Memory</p>
-          <h2>匿名開始，之後再選擇保存</h2>
-          <span>
-            Start anonymously, upgrade later, and save health navigation history only with consent.
-          </span>
+          <p>{activeAccountCopy.kicker}</p>
+          <h2>{activeAccountCopy.title}</h2>
+          <span>{activeAccountCopy.subtitle}</span>
         </div>
 
         <div className={styles.authGrid} id="memory">
@@ -1015,6 +1065,7 @@ export function NavigationWorkspace() {
               supabase={supabase}
               user={user}
               variant={showUpgrade ? "upgrade" : "start"}
+              interfaceLanguage={interfaceLanguage}
               onUserReady={setUser}
               onProfileReady={(nextProfile) => {
                 setProfile(nextProfile);
@@ -1028,6 +1079,7 @@ export function NavigationWorkspace() {
               profile={profile}
               saveHistory={saveHistory}
               hasSavedSession={Boolean(savedSessionId)}
+              interfaceLanguage={interfaceLanguage}
               onToggleSaveHistory={handleSaveHistoryChange}
               onSignOut={handleSignOut}
               onClearSession={handleClearSession}
@@ -1036,28 +1088,21 @@ export function NavigationWorkspace() {
           )}
 
           <div className={styles.authStateCard}>
-            <p className={styles.panelKicker}>登入狀態 / Auth state</p>
+            <p className={styles.panelKicker}>{activeAccountCopy.authStateKicker}</p>
             <h2>
               {user
                 ? profile?.is_anonymous || user.is_anonymous
-                  ? "匿名模式已開啟 / Anonymous mode is on"
-                  : "已登入並可保存 / Logged in and ready to save"
-                : "未登入也可先使用 / You can use it before login"}
+                  ? activeAccountCopy.anonymousOn
+                  : activeAccountCopy.loggedInReady
+                : activeAccountCopy.notLoggedIn}
             </h2>
-            <span>
-              記憶狀態：{user && saveHistory ? "同意後可保存" : "不會保存"} / Memory:{" "}
-              {user && saveHistory ? "save after consent" : "off"}
-            </span>
+            <span>{user && saveHistory ? activeAccountCopy.memoryOn : activeAccountCopy.memoryOff}</span>
             {profile?.is_anonymous || user?.is_anonymous ? (
               <button type="button" onClick={() => setShowUpgrade(true)}>
-                保存紀錄並建立帳戶 / Save history and create account
+                {activeAccountCopy.upgradeButton}
               </button>
             ) : null}
-            <small>
-              {authReady
-                ? "每次保存前都會詢問，不會自動保存敏感病歷。You will be asked before saving sensitive context."
-                : "正在確認登入狀態... Checking auth state..."}
-            </small>
+            <small>{authReady ? activeAccountCopy.readyNote : activeAccountCopy.checkingNote}</small>
           </div>
         </div>
       </section>
@@ -1174,6 +1219,7 @@ function ResultCard({
         isSaved={isSaved}
         isSaving={isSaving}
         status={memoryStatus}
+        interfaceLanguage={interfaceLanguage}
         onSave={onSave}
         onDecline={onDecline}
       />
