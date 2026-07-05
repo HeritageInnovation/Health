@@ -55,6 +55,8 @@ import styles from "./navigation-workspace.module.css";
 type ActionId = "symptom" | "department" | "insurance" | "policy";
 type CarePreference = "public" | "private";
 type InterfaceLanguage = "zh" | "en";
+type ConsentedPreferenceKey = "preferred_language" | "care_preference";
+type ConsentedPreferenceValue = "zh-Hant" | "en" | CarePreference;
 
 const actionCards: Array<{
   id: ActionId;
@@ -443,6 +445,10 @@ const landmarkLabels: Record<
   },
 };
 
+function getPreferredLanguageValue(interfaceLanguage: InterfaceLanguage) {
+  return interfaceLanguage === "zh" ? "zh-Hant" : "en";
+}
+
 function applyCarePreference(result: Recommendation, carePreference: CarePreference): Recommendation {
   if (result.urgency.level === 1) {
     return result;
@@ -593,6 +599,27 @@ export function NavigationWorkspace() {
     setMemoryStatus(null);
   }
 
+  function persistConsentedPreference(
+    key: ConsentedPreferenceKey,
+    value: ConsentedPreferenceValue,
+  ) {
+    if (!supabase || !user || !saveHistory) {
+      return;
+    }
+
+    startSavingMemory(async () => {
+      try {
+        await saveUserPreference(user.id, key, value, "explicit_user_choice", supabase);
+      } catch (error) {
+        setMemoryStatus(
+          error instanceof Error
+            ? `偏好已切換，但未能保存 / Preference changed but could not be saved: ${error.message}`
+            : "偏好已切換，但未能保存 / Preference changed but could not be saved.",
+        );
+      }
+    });
+  }
+
   function handleCarePreferenceToggle() {
     const nextPreference = carePreference === "public" ? "private" : "public";
     const trimmedInput = input.trim();
@@ -600,6 +627,7 @@ export function NavigationWorkspace() {
     setCarePreference(nextPreference);
     setSavedSessionId(null);
     setMemoryStatus(null);
+    persistConsentedPreference("care_preference", nextPreference);
 
     if (result && trimmedInput) {
       const recommendation = analyzeIntake(activeCard.mode, trimmedInput);
@@ -608,7 +636,13 @@ export function NavigationWorkspace() {
   }
 
   function handleLanguageToggle() {
-    setInterfaceLanguage((current) => (current === "zh" ? "en" : "zh"));
+    const nextLanguage = interfaceLanguage === "zh" ? "en" : "zh";
+
+    setInterfaceLanguage(nextLanguage);
+    persistConsentedPreference(
+      "preferred_language",
+      getPreferredLanguageValue(nextLanguage),
+    );
   }
 
   function handleSubmit() {
@@ -645,10 +679,40 @@ export function NavigationWorkspace() {
     startSavingMemory(async () => {
       try {
         await setMemorySavePreference(user.id, enabled, supabase);
+
+        if (enabled) {
+          try {
+            await Promise.all([
+              saveUserPreference(
+                user.id,
+                "preferred_language",
+                getPreferredLanguageValue(interfaceLanguage),
+                "explicit_user_choice",
+                supabase,
+              ),
+              saveUserPreference(
+                user.id,
+                "care_preference",
+                carePreference,
+                "explicit_user_choice",
+                supabase,
+              ),
+            ]);
+          } catch (error) {
+            setSaveHistory(true);
+            setMemoryStatus(
+              error instanceof Error
+                ? `已開啟保存紀錄，但未能保存偏好 / Save history is on, but preferences could not be saved: ${error.message}`
+                : "已開啟保存紀錄，但未能保存偏好 / Save history is on, but preferences could not be saved.",
+            );
+            return;
+          }
+        }
+
         setSaveHistory(enabled);
         setMemoryStatus(
           enabled
-            ? "已開啟保存紀錄。之後仍需按保存，今次建議才會記住。Save history is on. This recommendation is still saved only when you tap Save."
+            ? "已開啟保存紀錄，並保存目前偏好。之後仍需按保存，今次建議才會記住。Save history is on and current preferences are saved. This recommendation is still saved only when you tap Save."
             : "已關閉保存紀錄。之後不會保存新的建議，除非你再次開啟。Save history is off until you turn it on again.",
         );
       } catch (error) {
@@ -764,7 +828,7 @@ export function NavigationWorkspace() {
           saveUserPreference(
             user.id,
             "preferred_language",
-            interfaceLanguage === "zh" ? "zh-Hant" : "en",
+            getPreferredLanguageValue(interfaceLanguage),
             "explicit_user_choice",
             supabase,
           ),
