@@ -37,9 +37,14 @@ type Rule = {
 };
 
 const emergencyTerms = [
+  "心口痛",
+  "心口翳",
   "胸口痛",
   "胸痛",
+  "胸悶",
   "chest pain",
+  "chest tightness",
+  "chest pressure",
   "氣促",
   "breathless",
   "shortness of breath",
@@ -52,18 +57,50 @@ const emergencyTerms = [
   "cannot breathe",
   "difficulty breathing",
   "trouble breathing",
+  "嘴唇發紫",
+  "嘴唇變藍",
+  "嘴唇發藍",
+  "面色發青",
+  "塊面發青",
+  "blue lips",
+  "lips are blue",
+  "lips turning blue",
+  "lips look blue",
+  "turning blue",
+  "bluish lips",
   "中風",
   "stroke",
   "面歪",
   "半身無力",
+  "半邊身無力",
+  "半邊身麻痺",
+  "一邊身無力",
+  "單邊無力",
   "口齒不清",
   "講嘢含糊",
   "face drooping",
   "slurred speech",
+  "one-sided weakness",
+  "one side is weak",
+  "one side feels weak",
+  "one side feel weak",
+  "one-sided numbness",
+  "numb on one side",
   "severe allergic",
   "anaphylaxis",
-  "allergic reaction",
+  "anaphylactic",
   "嚴重過敏",
+  "嚴重過敏反應",
+  "喉嚨腫",
+  "喉嚨收緊",
+  "舌頭腫",
+  "嘴唇腫",
+  "throat swelling",
+  "throat is swelling",
+  "throat closing",
+  "swollen tongue",
+  "swollen lips",
+  "hives and trouble breathing",
   "大量出血",
   "嚴重出血",
   "吐血",
@@ -71,6 +108,10 @@ const emergencyTerms = [
   "咳血",
   "咯血",
   "severe bleeding",
+  "大量陰道出血",
+  "懷孕大量出血",
+  "severe vaginal bleeding",
+  "heavy vaginal bleeding",
   "vomiting blood",
   "vomit blood",
   "throwing up blood",
@@ -134,6 +175,31 @@ const emergencyTerms = [
   "初生bb有發燒",
   "newborn fever",
   "newborn has a fever",
+  "嚴重燒傷",
+  "嚴重燙傷",
+  "化學燒傷",
+  "化學灼傷",
+  "灼傷",
+  "觸電",
+  "電擊",
+  "電親",
+  "severe burn",
+  "serious burn",
+  "chemical burn",
+  "electrical burn",
+  "electric shock",
+  "electrocuted",
+];
+
+const feverMeningitisTerms = ["發燒", "高燒", "fever", "high fever"];
+
+const neckStiffnessEmergencyTerms = [
+  "頸硬",
+  "頸好硬",
+  "脖子硬",
+  "neck stiffness",
+  "stiff neck",
+  "neck is stiff",
 ];
 
 const emergencyOverrideTerms = [
@@ -166,6 +232,50 @@ const emergencyOverrideTerms = [
   "took too many pills",
 ];
 
+const personalSafetyTerms = [
+  "家暴",
+  "家庭暴力",
+  "被打",
+  "畀人打",
+  "被家人打",
+  "伴侶威脅我",
+  "威脅我",
+  "打我",
+  "唔安全",
+  "不安全",
+  "唔敢返屋企",
+  "不敢回家",
+  "domestic violence",
+  "partner hit me",
+  "my partner hit me",
+  "not safe at home",
+  "unsafe at home",
+  "being abused",
+  "i am being abused",
+  "i'm being abused",
+];
+
+const activePersonalSafetyContextTerms = [
+  "被打",
+  "畀人打",
+  "被家人打",
+  "伴侶威脅我",
+  "威脅我",
+  "打我",
+  "唔安全",
+  "不安全",
+  "唔敢返屋企",
+  "不敢回家",
+  "partner hit me",
+  "my partner hit me",
+  "not safe at home",
+  "unsafe at home",
+  "i am being abused",
+  "i'm being abused",
+  "need help now",
+  "help now",
+];
+
 const activeEmergencyContextTerms = [
   "而家",
   "依家",
@@ -186,6 +296,11 @@ const activeEmergencyContextTerms = [
   "應該去邊",
   "去急症",
   "睇急症",
+  "我心口痛",
+  "我心口翳",
+  "我胸悶",
+  "觸電之後",
+  "電親之後",
   "call 999",
   "what should i do",
   "should i go",
@@ -199,6 +314,15 @@ const activeEmergencyContextTerms = [
   "i am throwing up blood",
   "i'm coughing blood",
   "i am coughing blood",
+  "i have chest tightness",
+  "i have chest pressure",
+  "i'm having chest tightness",
+  "i'm having chest pressure",
+  "i am having chest tightness",
+  "i am having chest pressure",
+  "had an electric shock",
+  "had electric shock",
+  "feel confused",
 ];
 
 const liveEmergencyContextTerms = [
@@ -207,6 +331,14 @@ const liveEmergencyContextTerms = [
   "im having chest pain",
   "i am having chest pain",
   "my chest hurts",
+  "i have chest tightness",
+  "i have chest pressure",
+  "i'm having chest tightness",
+  "im having chest tightness",
+  "i am having chest tightness",
+  "i'm having chest pressure",
+  "im having chest pressure",
+  "i am having chest pressure",
   "i have shortness of breath",
   "i'm having shortness of breath",
   "im having shortness of breath",
@@ -221,6 +353,9 @@ const liveEmergencyContextTerms = [
   "i am having trouble breathing",
   "我胸痛",
   "我胸口痛",
+  "我心口痛",
+  "我心口翳",
+  "我胸悶",
   "我氣促",
   "我呼吸困難",
   "我呼吸唔到",
@@ -239,6 +374,10 @@ const sameDayTerms = [
   "infant fever",
   "infant has a fever",
   "baby has a fever",
+  "冇精神",
+  "反應差",
+  "poor feeding",
+  "lethargic",
   "dehydration",
   "脫水",
   "persistent vomiting",
@@ -259,6 +398,19 @@ const sameDayTerms = [
   "asthma",
   "劇痛",
   "severe pain",
+  "懷孕出血",
+  "孕婦出血",
+  "孕期出血",
+  "懷孕腹痛",
+  "孕婦腹痛",
+  "胎動減少",
+  "胎動少",
+  "pregnant and bleeding",
+  "pregnancy bleeding",
+  "pregnant with abdominal pain",
+  "pregnant with severe abdominal pain",
+  "reduced fetal movement",
+  "decreased fetal movement",
   "面部腫脹",
   "面腫",
   "塊面腫",
@@ -284,6 +436,7 @@ const departmentRules: Rule[] = [
       "bb發",
       "bb 發",
       "bb有",
+      "bb",
       "child",
       "kid",
       "newborn",
@@ -322,7 +475,7 @@ const departmentRules: Rule[] = [
     route: "多數可先看普通科；反覆、嚴重或持續情況可考慮耳鼻喉科。",
   },
   {
-    terms: ["懷孕", "月經", "婦科", "生育", "pregnan", "period", "fertility", "gyna"],
+    terms: ["懷孕", "月經", "婦科", "生育", "孕婦", "pregnan", "period", "fertility", "gyna"],
     departments: ["婦女健康診所 / Women's Health Clinic", "婦產科 / Obstetrics & Gynaecology"],
     route: "可先看普通科或婦女健康診所；懷孕、月經或生育問題可考慮婦產科。",
   },
@@ -447,7 +600,7 @@ const policyContextTerms = [
 ];
 
 const insuranceSafetyNudge =
-  "如果你同時正出現胸痛、嚴重呼吸困難、中風徵象、昏迷、嚴重出血、嚴重過敏反應或其他危急情況，請先立即求醫，再處理保障或索償問題。";
+  "如果你同時正出現胸痛、嚴重呼吸困難、中風徵象、昏迷、嚴重出血、懷孕大量出血、嚴重過敏反應或其他危急情況，請先立即求醫，再處理保障或索償問題。";
 
 const defaultMedicalDepartments = ["家庭醫學 / Family Medicine", "普通科醫生 / GP"];
 const wellnessPlanningDepartments = [
@@ -458,8 +611,13 @@ const wellnessPlanningDepartments = [
 
 export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
   const text = normalize(input);
-  const emergencyMatches = matchTerms(text, emergencyTerms);
+  const emergencyMatches = unique([
+    ...matchTerms(text, emergencyTerms),
+    ...matchFeverNeckEmergencyTerms(text),
+  ]);
   const emergencyOverrideMatches = matchTerms(text, emergencyOverrideTerms);
+  const personalSafetyMatches = matchTerms(text, personalSafetyTerms);
+  const activePersonalSafetyMatches = matchTerms(text, activePersonalSafetyContextTerms);
   const activeEmergencyMatches = matchTerms(text, activeEmergencyContextTerms);
   const liveEmergencyContextMatches = matchTerms(text, liveEmergencyContextTerms);
   const sameDayMatches = matchTerms(text, sameDayTerms);
@@ -469,16 +627,18 @@ export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
   const hasExplicitPolicyContext = matchTerms(text, policyContextTerms).length > 0;
   const hasActiveEmergencyContext = activeEmergencyMatches.length > 0;
   const hasLiveEmergencyContext = liveEmergencyContextMatches.length > 0;
+  const hasActivePersonalSafetyContext =
+    personalSafetyMatches.length > 0 &&
+    (activePersonalSafetyMatches.length > 0 || hasActiveEmergencyContext || hasLiveEmergencyContext);
 
   if (
-    emergencyMatches.length > 0 &&
-    (
-      mode === "medical" ||
-      !hasExplicitInsuranceContext ||
-      hasActiveEmergencyContext ||
-      hasLiveEmergencyContext ||
-      emergencyOverrideMatches.length > 0
-    )
+    hasActivePersonalSafetyContext ||
+    (emergencyMatches.length > 0 &&
+      (mode === "medical" ||
+        !hasExplicitInsuranceContext ||
+        hasActiveEmergencyContext ||
+        hasLiveEmergencyContext ||
+        emergencyOverrideMatches.length > 0))
   ) {
     return {
       mode: "medical",
@@ -503,17 +663,23 @@ export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
       escalation: EMERGENCY_ESCALATION_COPY,
       disclaimer: medicalDisclaimer(),
       audit: [
-        emergencyOverrideMatches.length > 0
-          ? "Detected emergency self-harm, overdose, or accidental ingestion wording."
-          : "Detected emergency red-flag wording.",
-        hasActiveEmergencyContext || hasLiveEmergencyContext
-          ? "Detected live-symptom wording inside insurance context and prioritized emergency care."
-          : "Stopped lengthy intake.",
+        hasActivePersonalSafetyContext
+          ? "Detected immediate personal-safety wording."
+          : emergencyOverrideMatches.length > 0
+            ? "Detected emergency self-harm, overdose, or accidental ingestion wording."
+            : "Detected emergency red-flag wording.",
+        hasActivePersonalSafetyContext
+          ? "Detected live personal-safety context and prioritized emergency help."
+          : hasActiveEmergencyContext || hasLiveEmergencyContext
+            ? "Detected live-symptom wording inside insurance context and prioritized emergency care."
+            : "Stopped lengthy intake.",
         "Escalated to emergency care route.",
       ],
       matchedSignals: unique([
         ...emergencyMatches,
         ...emergencyOverrideMatches,
+        ...(hasActivePersonalSafetyContext ? personalSafetyMatches : []),
+        ...activePersonalSafetyMatches,
         ...activeEmergencyMatches,
         ...liveEmergencyContextMatches,
       ]),
@@ -817,6 +983,15 @@ function matchTerms(text: string, terms: string[]) {
   }
 
   return unique(terms.filter((term) => text.includes(term.toLowerCase())));
+}
+
+function matchFeverNeckEmergencyTerms(text: string) {
+  const feverMatches = matchTerms(text, feverMeningitisTerms);
+  const neckMatches = matchTerms(text, neckStiffnessEmergencyTerms);
+
+  return feverMatches.length > 0 && neckMatches.length > 0
+    ? unique([...feverMatches, ...neckMatches])
+    : [];
 }
 
 function unique<T>(items: T[]) {
