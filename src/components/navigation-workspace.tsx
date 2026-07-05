@@ -127,6 +127,36 @@ const examples: Record<ActionId, Record<InterfaceLanguage, string>> = {
   },
 };
 
+const starterPrompts: Record<ActionId, Record<InterfaceLanguage, string[]>> = {
+  symptom: {
+    zh: ["頭痛兩日、有少少發燒，應該點做？", "皮膚痕咗兩個星期，應該睇咩醫生？"],
+    en: ["Headache for two days with a mild fever. What should I do?", "Itchy skin for two weeks. Which doctor should I try?"],
+  },
+  department: {
+    zh: ["小朋友發燒出疹兩日，應該睇咩科？", "牙痛同塊面腫，應該睇咩醫生？"],
+    en: ["My child has fever and a rash for two days. Which department should we try?", "Tooth pain with facial swelling. Which doctor should I try?"],
+  },
+  insurance: {
+    zh: ["自僱、沒有僱主醫療，想了解保障類型。", "想比較住院、門診同危疾保障應該點睇。"],
+    en: ["I am self-employed and want to understand coverage types.", "Help me compare hospital, outpatient, and critical illness coverage."],
+  },
+  policy: {
+    zh: ["想理解住院保單的不保事項、等候期和索償流程。", "保單寫預先批核，索償前要準備咩文件？"],
+    en: ["Help me understand exclusions, waiting periods, and claims steps.", "My policy mentions pre-approval. What documents should I prepare before a claim?"],
+  },
+};
+
+const starterPromptLabels: Record<InterfaceLanguage, { group: string; usePrompt: string }> = {
+  zh: {
+    group: "常用開始問題",
+    usePrompt: "使用開始問題",
+  },
+  en: {
+    group: "Starter prompts",
+    usePrompt: "Use starter prompt",
+  },
+};
+
 const inputLabels: Record<ActionId, Record<InterfaceLanguage, string>> = {
   symptom: {
     zh: "描述症狀以進行症狀評估",
@@ -492,6 +522,7 @@ export function NavigationWorkspace() {
   const emergencyCallLabel = emergencyCallLabels[interfaceLanguage];
   const intakeControlLabel = intakeControlLabels[interfaceLanguage];
   const carePreferenceLabel = carePreferenceLabels[interfaceLanguage][carePreference];
+  const starterPromptLabel = starterPromptLabels[interfaceLanguage];
   const avatarState = getDoctorAvatarState({
     result,
     isSubmitting,
@@ -591,6 +622,11 @@ export function NavigationWorkspace() {
     setResult(null);
     setSavedSessionId(null);
     setMemoryStatus(null);
+  }
+
+  function handleStarterPromptSelect(prompt: string) {
+    handleInputChange(prompt);
+    window.requestAnimationFrame(() => inputRef.current?.focus());
   }
 
   function handleCarePreferenceToggle() {
@@ -913,6 +949,24 @@ export function NavigationWorkspace() {
             >
               <ArrowRight size={25} aria-hidden="true" />
             </button>
+          </div>
+
+          <div
+            className={styles.userActions}
+            aria-label={starterPromptLabel.group}
+            style={{ marginTop: 10 }}
+          >
+            {starterPrompts[activeAction][interfaceLanguage].map((prompt) => (
+              <button
+                className={styles.secondaryAction}
+                key={prompt}
+                type="button"
+                aria-label={`${starterPromptLabel.usePrompt}: ${prompt}`}
+                onClick={() => handleStarterPromptSelect(prompt)}
+              >
+                {prompt}
+              </button>
+            ))}
           </div>
 
           <div className={styles.featureChips}>
