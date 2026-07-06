@@ -46,7 +46,6 @@ export function RecentMemoryPreview({
   const [user, setUser] = useState<User | null>(null);
   const [status, setStatus] = useState<PreviewStatus>("idle");
   const [recommendations, setRecommendations] = useState<SavedRecommendation[]>([]);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [documentLanguage, setDocumentLanguage] = useState<InterfaceLanguage>(
     interfaceLanguage ?? "zh",
   );
@@ -57,12 +56,10 @@ export function RecentMemoryPreview({
       if (!supabase || !nextUser) {
         setStatus("idle");
         setRecommendations([]);
-        setErrorMessage(null);
         return;
       }
 
       setStatus("loading");
-      setErrorMessage(null);
 
       try {
         const summary = await getUserMemorySummary(nextUser.id, supabase);
@@ -70,14 +67,9 @@ export function RecentMemoryPreview({
 
         setRecommendations(recentRecommendations);
         setStatus(recentRecommendations.length > 0 ? "ready" : "empty");
-      } catch (error) {
+      } catch {
         setRecommendations([]);
         setStatus("error");
-        setErrorMessage(
-          error instanceof Error
-            ? error.message
-            : "Could not load saved recommendation history.",
-        );
       }
     },
     [supabase],
@@ -178,8 +170,9 @@ export function RecentMemoryPreview({
 
       {status === "error" ? (
         <p className={styles.previewError}>
-          {isChinese ? "未能載入已保存建議。" : "Could not load saved guidance."}{" "}
-          {errorMessage}
+          {isChinese
+            ? "未能載入已保存建議。請稍後再試，或按重新整理。"
+            : "Could not load saved guidance. Please try again later or select Refresh."}
         </p>
       ) : null}
 
