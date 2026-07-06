@@ -4,7 +4,6 @@ import {
   Activity,
   AlertTriangle,
   ArrowRight,
-  Bot,
   ClipboardCheck,
   FileText,
   HeartPulse,
@@ -175,8 +174,8 @@ const navItems = [
 
 const featureChips = [
   { zh: "保障私隱", en: "Privacy Protected", icon: ShieldCheck },
-  { zh: "AI 專業分析", en: "AI Powered", icon: Bot },
-  { zh: "24/7 全天候支援", en: "24/7 Support", icon: Activity },
+  { zh: "安全分流", en: "Safety-first routing", icon: ClipboardCheck },
+  { zh: "雙語導覽", en: "Bilingual guidance", icon: Languages },
 ];
 
 const routeRows: Record<InterfaceLanguage, string[][]> = {
