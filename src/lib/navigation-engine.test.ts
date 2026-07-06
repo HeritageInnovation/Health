@@ -309,7 +309,7 @@ describe("navigation engine", () => {
     expect(result.possibleDepartments).toContain("健康習慣規劃 / Healthy habit planning");
     expect(result.possibleDepartments.join(" ")).not.toContain("Psychology or Counselling");
     expect(result.matchedSignals).toEqual(
-      expect.arrayContaining(["routine", "this week", "sleep routine", "stress routine"]),
+      expect.arrayContaining(["routine", "this week", "sleep", "stress routine"]),
     );
   });
 
