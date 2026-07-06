@@ -426,6 +426,38 @@ const sameDayTerms = [
   "can't swallow",
 ];
 
+const wellnessPlanningIntentTerms = [
+  "計劃",
+  "計畫",
+  "規劃",
+  "習慣",
+  "目標",
+  "routine",
+  "plan",
+  "planning",
+  "habit",
+  "goal",
+  "this week",
+  "今個星期",
+  "每週",
+];
+
+const wellnessPlanningDomainTerms = [
+  "睡眠",
+  "飲食",
+  "活動量",
+  "運動",
+  "壓力管理",
+  "作息",
+  "sleep routine",
+  "stress routine",
+  "sleep",
+  "stress",
+  "nutrition",
+  "exercise",
+  "activity",
+];
+
 const departmentRules: Rule[] = [
   {
     terms: [
@@ -621,7 +653,13 @@ export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
   const activeEmergencyMatches = matchTerms(text, activeEmergencyContextTerms);
   const liveEmergencyContextMatches = matchTerms(text, liveEmergencyContextTerms);
   const sameDayMatches = matchTerms(text, sameDayTerms);
-  const departmentMatch = departmentRules.find((rule) => matchTerms(text, rule.terms).length > 0);
+  const wellnessPlanningMatches =
+    sameDayMatches.length === 0
+      ? matchWellnessPlanningTerms(text)
+      : [];
+  const departmentMatch = wellnessPlanningMatches.length > 0
+    ? undefined
+    : departmentRules.find((rule) => matchTerms(text, rule.terms).length > 0);
   const insuranceMatches = insuranceSignals.filter((signal) => matchTerms(text, signal.terms).length > 0);
   const hasExplicitInsuranceContext = matchTerms(text, insuranceContextTerms).length > 0;
   const hasExplicitPolicyContext = matchTerms(text, policyContextTerms).length > 0;
@@ -791,6 +829,7 @@ export function analyzeIntake(mode: IntakeMode, input: string): Recommendation {
     ],
     matchedSignals: [
       ...sameDayMatches,
+      ...(isWellnessPlanning ? wellnessPlanningMatches : []),
       ...(departmentMatch ? matchTerms(text, departmentMatch.terms) : []),
     ],
   };
@@ -983,6 +1022,15 @@ function matchTerms(text: string, terms: string[]) {
   }
 
   return unique(terms.filter((term) => text.includes(term.toLowerCase())));
+}
+
+function matchWellnessPlanningTerms(text: string) {
+  const intentMatches = matchTerms(text, wellnessPlanningIntentTerms);
+  const domainMatches = matchTerms(text, wellnessPlanningDomainTerms);
+
+  return intentMatches.length > 0 && domainMatches.length > 0
+    ? unique([...intentMatches, ...domainMatches])
+    : [];
 }
 
 function matchFeverNeckEmergencyTerms(text: string) {
