@@ -24,6 +24,22 @@ const officialSources = [
     noteEn: "Hospital Authority overview of public Accident & Emergency services.",
   },
   {
+    hrefZh: "https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=200246&lang=CH",
+    hrefEn: "https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=200246&lang=ENG",
+    titleZh: "急症室名單",
+    titleEn: "A&E department list",
+    noteZh: "醫管局公立醫院急症室位置及服務資料。",
+    noteEn: "Hospital Authority list of public A&E departments and service details.",
+  },
+  {
+    hrefZh: "https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=10052&Dimension=1&Lang=CH",
+    hrefEn: "https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=10052&Dimension=1&Lang=ENG",
+    titleZh: "普通科門診診所",
+    titleEn: "Family Medicine Clinics",
+    noteZh: "醫管局普通科門診及家庭醫學診所服務資料。",
+    noteEn: "Hospital Authority service information for Family Medicine Clinics.",
+  },
+  {
     hrefZh: "https://www.vhis.gov.hk/tc/",
     hrefEn: "https://www.vhis.gov.hk/en/",
     titleZh: "自願醫保計劃",
