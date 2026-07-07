@@ -297,6 +297,35 @@ describe("navigation engine", () => {
     expect(output).not.toContain("先預約普通科或家庭醫生");
   });
 
+  it("routes explicit English sleep and stress routine planning to wellness coaching", () => {
+    const result = analyzeIntake(
+      "medical",
+      "I want a simple sleep and stress routine for this week.",
+    );
+
+    expect(result.urgency.level).toBe(4);
+    expect(result.urgency.tone).toBe("planning");
+    expect(result.classification).toContain("Prevention and wellness planning");
+    expect(result.possibleDepartments).toContain("健康習慣規劃 / Healthy habit planning");
+    expect(result.possibleDepartments.join(" ")).not.toContain("Psychology or Counselling");
+    expect(result.matchedSignals).toEqual(
+      expect.arrayContaining(["routine", "this week", "sleep", "stress routine"]),
+    );
+  });
+
+  it("routes explicit Cantonese sleep and stress habit planning to wellness coaching", () => {
+    const result = analyzeIntake("medical", "想建立睡眠同壓力管理習慣，今個星期應該點開始？");
+
+    expect(result.urgency.level).toBe(4);
+    expect(result.urgency.tone).toBe("planning");
+    expect(result.classification).toContain("Prevention and wellness planning");
+    expect(result.possibleDepartments).toContain("健康習慣規劃 / Healthy habit planning");
+    expect(result.possibleDepartments.join(" ")).not.toContain("Psychology or Counselling");
+    expect(result.matchedSignals).toEqual(
+      expect.arrayContaining(["習慣", "今個星期", "睡眠", "壓力管理"]),
+    );
+  });
+
   it("does not treat generic infant insurance planning as an emergency", () => {
     const result = analyzeIntake("insurance", "想幫嬰兒比較住院醫療同門診保障。");
 
