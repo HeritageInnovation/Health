@@ -52,7 +52,7 @@ import {
 } from "@/lib/user-memory";
 import styles from "./navigation-workspace.module.css";
 
-type ActionId = "symptom" | "department" | "insurance" | "policy";
+type ActionId = "symptom" | "department" | "wellness" | "insurance" | "policy";
 type CarePreference = "public" | "private";
 type InterfaceLanguage = "zh" | "en";
 
@@ -87,6 +87,16 @@ const actionCards: Array<{
     icon: Hospital,
   },
   {
+    id: "wellness",
+    mode: "medical",
+    titleZh: "健康計劃",
+    titleEn: "Wellness Plan",
+    bodyZh: "建立習慣、運動\n飲食、睡眠及壓力計劃",
+    bodyEn: "Plan habits, movement,\nnutrition, sleep, and stress",
+    accent: "teal",
+    icon: Activity,
+  },
+  {
     id: "insurance",
     mode: "insurance",
     titleZh: "保險建議",
@@ -117,6 +127,10 @@ const examples: Record<ActionId, Record<InterfaceLanguage, string>> = {
     zh: "例如：小朋友發燒出疹，應該睇咩科？",
     en: "Example: My child has fever and a rash. Which department should we try?",
   },
+  wellness: {
+    zh: "例如：想建立每週運動習慣和飲食計劃，應該點開始？",
+    en: "Example: I want a simple sleep and stress routine for this week.",
+  },
   insurance: {
     zh: "例如：自僱，沒有僱主醫療，想了解保障類型...",
     en: "Example: I am self-employed and want to understand coverage options...",
@@ -136,6 +150,10 @@ const inputLabels: Record<ActionId, Record<InterfaceLanguage, string>> = {
     zh: "描述情況以尋找合適科別",
     en: "Describe the situation to find a department",
   },
+  wellness: {
+    zh: "描述健康習慣、運動、飲食、睡眠或壓力計劃",
+    en: "Describe a habit, fitness, nutrition, sleep, or stress plan",
+  },
   insurance: {
     zh: "描述保障需要以取得保險建議",
     en: "Describe coverage needs for insurance guidance",
@@ -154,6 +172,10 @@ const actionSelectLabels: Record<ActionId, Record<InterfaceLanguage, string>> = 
   department: {
     zh: "選擇搵科別",
     en: "Select Find Department",
+  },
+  wellness: {
+    zh: "選擇健康計劃",
+    en: "Select Wellness Plan",
   },
   insurance: {
     zh: "選擇保險建議",
@@ -615,7 +637,7 @@ export function NavigationWorkspace() {
     const trimmedInput = input.trim();
 
     if (!trimmedInput) {
-      setMemoryStatus("請先描述症狀或保險問題。Please describe your symptom or insurance question first.");
+      setMemoryStatus("請先描述症狀、健康目標或保險問題。Please describe your symptom, wellness goal, or insurance question first.");
       inputRef.current?.focus();
       return;
     }
